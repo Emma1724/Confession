@@ -1,0 +1,21 @@
+# Daily Whisper
+
+> Daily Whisper publishes original Reddit-style AITA, relationship, family, marriage and affair confession stories for readers in the USA, UK, Canada and Europe. Stories include a clear verdict, reader-reaction summary and related stories.
+
+## Main pages
+- [Home](https://dailywhisper.site/): Latest confession and AITA stories
+- [About](https://dailywhisper.site/about.html): About Daily Whisper
+- [Contact](https://dailywhisper.site/contact.html): Contact page
+- [Privacy Policy](https://dailywhisper.site/privacy-policy.html)
+- [Terms](https://dailywhisper.site/terms.html)
+
+## Categories
+- [Family Confessions](https://dailywhisper.site/family-confessions.html)
+- [Marriage & Affairs](https://dailywhisper.site/marriage-and-affairs.html)
+- [Relationship Confessions](https://dailywhisper.site/relationship-confessions.html)
+- [AITA & Dilemmas](https://dailywhisper.site/aita-and-dilemmas.html)
+- [Neighbors & Workplace](https://dailywhisper.site/neighbors-and-workplace.html)
+- [Secret & Personal](https://dailywhisper.site/secret-and-personal.html)
+
+## Sitemap
+- [XML Sitemap](https://dailywhisper.site/sitemap.xml): All indexable pages and stories
