@@ -32,3 +32,10 @@ footer{background:var(--wine)!important;color:#fff!important;text-align:center;p
 @media(max-width:768px){.dw-sidebar-ad{max-width:320px;margin:18px auto}.dw-home-bottom-ad{max-width:100%}.dw-home-bottom-ad iframe,.dw-home-bottom-ad img{max-height:70px!important}}
 /* Phase 1 SEO heading/category fixes */
 .hero h1{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--wine);margin:0}.content-card h1{color:var(--wine);font-family:"Playfair Display",Georgia,serif;margin-bottom:15px}
+
+/* Dropdown menu: Reddit Story + Relationship Advice (extensible) */
+.dw-drop{position:relative;display:inline-block}
+.dw-drop-menu{display:none;position:absolute;left:50%;transform:translateX(-50%);top:100%;background:#fff;border:1px solid #efd3d6;border-radius:14px;box-shadow:0 14px 34px #5c081226;padding:8px;min-width:230px;z-index:99;text-align:left}
+.dw-drop:hover .dw-drop-menu,.dw-drop:focus-within .dw-drop-menu{display:block}
+.dw-drop-menu a{display:block!important;margin:2px 0!important;border-radius:10px!important;white-space:nowrap}
+@media(max-width:768px){.dw-drop-menu{position:static;transform:none;box-shadow:none;border:0;padding:2px}.dw-drop:hover .dw-drop-menu{display:block}}
