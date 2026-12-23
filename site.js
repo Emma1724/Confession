@@ -153,11 +153,12 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
 (function(){
   function clamp(el){
     if(!el||!el.style)return;
-    el.style.setProperty('max-height','300px','important');
+    var mob=window.innerWidth<=768;
+    el.style.setProperty('max-height',mob?'240px':'300px','important');
     el.style.setProperty('overflow','hidden','important');
     var kids=el.querySelectorAll('div,iframe,img,ins,video');
     for(var i=0;i<kids.length;i++){
-      kids[i].style.setProperty('max-height','260px','important');
+      kids[i].style.setProperty('max-height',mob?'200px':'260px','important');
       kids[i].style.setProperty('overflow','hidden','important');
       if(/IFRAME|IMG|VIDEO/.test(kids[i].tagName))kids[i].style.setProperty('height','auto','important');
     }
@@ -270,11 +271,12 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
   var STOP=Date.now()+15000, observer=null, fixing=false;
   function clamp(el){
     if(!el||!el.style)return;
-    if(el.style.getPropertyValue('max-height')!=='300px')el.style.setProperty('max-height','300px','important');
+    var mob=window.innerWidth<=768,cap=mob?'240px':'300px',icap=mob?'200px':'260px';
+    if(el.style.getPropertyValue('max-height')!==cap)el.style.setProperty('max-height',cap,'important');
     if(el.style.getPropertyValue('overflow')!=='hidden')el.style.setProperty('overflow','hidden','important');
     var kids=el.querySelectorAll('div,iframe,img,ins,video');
     for(var i=0;i<kids.length;i++){
-      if(kids[i].style.getPropertyValue('max-height')!=='260px')kids[i].style.setProperty('max-height','260px','important');
+      if(kids[i].style.getPropertyValue('max-height')!==icap)kids[i].style.setProperty('max-height',icap,'important');
       if(kids[i].style.getPropertyValue('overflow')!=='hidden')kids[i].style.setProperty('overflow','hidden','important');
       if(/IFRAME|IMG|VIDEO/.test(kids[i].tagName)&&kids[i].style.getPropertyValue('height')!=='auto')kids[i].style.setProperty('height','auto','important');
     }
