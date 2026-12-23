@@ -164,3 +164,26 @@ footer{background:#0d1f38!important}
  .ad-container iframe,.ad-box iframe,.dw-top-ad iframe,.dw-home-bottom-ad iframe{width:100%!important;max-width:100%!important;height:auto!important;max-height:70px!important;aspect-ratio:728/90;object-fit:contain}
  .dw-sidebar-ad iframe{max-width:100%!important;height:auto!important}
 }
+
+/* === Top native slot only (2026-12-23): site first, middle/end ads untouched === */
+/* Top native is body>div:first-of-type (no class) holding div[id^="container-"], before header in DOM.
+   Move it after masthead/nav via flex order and clamp height so it never fills first screen. */
+body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[id^="container-"]){
+  order:3;align-self:center;width:min(760px,calc(100% - 24px))!important;max-width:760px!important;
+  max-height:320px!important;overflow:hidden!important;margin:18px auto 4px!important;
+  padding:10px 8px 8px!important;background:#fbf5e9!important;border:1px solid #d9bd7a!important;
+  box-sizing:border-box;text-align:center;clear:both}
+body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[id^="container-"]):before{
+  content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;
+  text-transform:uppercase;color:#9a8560;margin:0 0 6px}
+body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar)>div[id^="container-"]{
+  max-height:280px!important;overflow:hidden!important;max-width:100%!important;margin:0 auto!important}
+body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[id^="container-"]) iframe,
+body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[id^="container-"]) img{
+  max-width:100%!important;height:auto!important}
+@media(max-width:768px){
+  body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[id^="container-"]){
+    max-height:300px!important;margin-top:12px!important}
+  body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar)>div[id^="container-"]{
+    max-height:260px!important}
+}
