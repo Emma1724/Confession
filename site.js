@@ -257,3 +257,76 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
   else run();
 })();
+
+/* Fix v3 2026-12-23: live phir fail — top native masthead/nav ke baad lekin
+   title/hero se pehle tha, title fold ke neeche. Wajah: native script der se
+   naya wrapper div body ke start mein dobara insert/move karta hai; purana
+   .dw-top-native mil jaye to naya wala ignore ho jata tha, aur 1.5s/4s
+   re-check ke baad koi guard nahi tha. Ab 15 second tak MutationObserver
+   har top native (purana ya naya reinserted) ko hero/title ke BAAD rakhta
+   hai, height clamp same (300/260). Social bar ko nahi chheda. */
+(function(){
+  if(window.__dwTopGuard)return; window.__dwTopGuard=1;
+  var STOP=Date.now()+15000, observer=null, fixing=false;
+  function clamp(el){
+    if(!el||!el.style)return;
+    if(el.style.getPropertyValue('max-height')!=='300px')el.style.setProperty('max-height','300px','important');
+    if(el.style.getPropertyValue('overflow')!=='hidden')el.style.setProperty('overflow','hidden','important');
+    var kids=el.querySelectorAll('div,iframe,img,ins,video');
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].style.getPropertyValue('max-height')!=='260px')kids[i].style.setProperty('max-height','260px','important');
+      if(kids[i].style.getPropertyValue('overflow')!=='hidden')kids[i].style.setProperty('overflow','hidden','important');
+      if(/IFRAME|IMG|VIDEO/.test(kids[i].tagName)&&kids[i].style.getPropertyValue('height')!=='auto')kids[i].style.setProperty('height','auto','important');
+    }
+  }
+  function findTops(){
+    var out=[],seen=[];
+    function add(d){if(d&&seen.indexOf(d)<0){seen.push(d);out.push(d);}}
+    var marked=document.querySelectorAll('.dw-top-native');
+    for(var i=0;i<marked.length;i++)add(marked[i]);
+    var divs=document.querySelectorAll('body>div');
+    for(var j=0;j<divs.length;j++){
+      var d=divs[j];
+      if(d.classList.contains('container')||d.classList.contains('header-ad')||d.classList.contains('dw-top-ad')||d.classList.contains('dw-topbar'))continue;
+      if(d.querySelector(':scope>div[id^="container-"]')){d.classList.add('dw-top-native');add(d);}
+    }
+    return out;
+  }
+  function anchorEl(){
+    var hero=document.querySelector('.story-img-wrapper,.story-img,.hero,article img');
+    var h1=document.querySelector('h1.story-title,h1');
+    var ref=hero||h1;
+    if(ref&&ref.tagName==='IMG'&&ref.parentNode&&ref.parentNode!==document.body)ref=ref.parentNode;
+    return ref;
+  }
+  function fix(){
+    if(fixing)return;
+    var ref=anchorEl(); if(!ref||!ref.parentNode)return;
+    var tops=findTops(); if(!tops.length)return;
+    fixing=true;
+    if(observer)observer.disconnect();
+    try{
+      for(var i=0;i<tops.length;i++){
+        var top=tops[i];
+        var beforeRef=!!(top.compareDocumentPosition(ref)&Node.DOCUMENT_POSITION_FOLLOWING);
+        if(beforeRef||top.parentNode!==ref.parentNode){
+          ref.parentNode.insertBefore(top,ref.nextSibling);
+        }
+        clamp(top);
+      }
+    }catch(e){}
+    fixing=false;
+    if(observer&&Date.now()<STOP)observer.observe(document.body,{childList:true,subtree:true});
+  }
+  function start(){
+    fix();
+    if(window.MutationObserver&&document.body){
+      observer=new MutationObserver(function(){if(Date.now()<=STOP)fix();});
+      observer.observe(document.body,{childList:true,subtree:true});
+      setTimeout(function(){fix();if(observer)observer.disconnect();},15000);
+    }
+    [500,1500,4000,8000].forEach(function(ms){setTimeout(fix,ms);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+  else start();
+})();
