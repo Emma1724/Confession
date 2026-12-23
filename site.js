@@ -5,6 +5,31 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
 /* Social bar: inject once only if not already on page */
 (function(){var src='https://advancementpubertydied.com/5e/39/46/5e394626c5452722e980a94f8be6f88d.js';if(document.querySelector('script[src="'+src+'"]'))return;var s=document.createElement('script');s.src=src;s.async=true;document.body.appendChild(s);})();
 
+/* Top native DOM move (2026-12-23 deviation fix): CSS order par bharosa kaafi nahi —
+   cache ya injected div se selector toot sakta hai. Top native div ko nav ke baad
+   move karke class lagao, taake har article mein masthead/nav pehle dikhe. */
+(function(){
+  function fixTop(){
+    var nav=document.querySelector('body>nav');
+    var header=document.querySelector('body>header');
+    var divs=document.querySelectorAll('body>div');
+    for(var i=0;i<divs.length;i++){
+      var d=divs[i];
+      if(d.classList.contains('container')||d.classList.contains('header-ad')||d.classList.contains('dw-top-ad')||d.classList.contains('dw-topbar'))continue;
+      if(d.querySelector(':scope>div[id^="container-"]')){
+        d.classList.add('dw-top-native');
+        var anchor=nav||header;
+        if(anchor&&d.compareDocumentPosition(anchor)&Node.DOCUMENT_POSITION_FOLLOWING){
+          anchor.parentNode.insertBefore(d,anchor.nextSibling);
+        }
+        break;
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixTop);
+  else fixTop();
+})();
+
 /* In-story / between-cards ad slots (2026-12-23): only where a middle ad is missing.
    Existing ads are never removed or duplicated; slots load one at a time so the
    shared atOptions global cannot clash between injected units. */
@@ -41,7 +66,7 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
     /* --- Article pages: early slot after 3-4 paragraphs, then existing middle/end.
        Muhammad 2026-12-23: zyada scroll ke baad nahi, early + end ke qareeb;
        beech mein bohat slots nahi, chipka duplicate nahi (min 3-paragraph gap). --- */
-    var content=document.querySelector('article,.story-content,.article-content,.post-content,main .content,main');
+    var content=document.querySelector('.story-text,article,.story-content,.story-content-card,.article-content,.post-content,main .content,main');
     var cards=document.querySelectorAll('.stories-list>* ,.story-grid>*,.cards-grid>*');
     var isListing=cards.length>=7;
     if(content&&!isListing){
@@ -81,8 +106,14 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
         if(paras.length>=16){
           var midPos=Math.round(paras.length/2);
           var hasMiddle=adPos.some(function(ap){var r=ap/paras.length;return r>=0.35&&r<=0.65;});
-          if(!hasMiddle&&gapOk(midPos,4)&&injectedGapOk(midPos,6)){
-            injected.push(insertAfterPara(midPos-1,'dw-instory-ad'));
+          if(!hasMiddle){
+            var tries=[midPos,midPos-2,midPos+2,midPos-3,midPos+3];
+            for(var t=0;t<tries.length;t++){
+              var tp=tries[t];
+              if(tp>=6&&tp<=paras.length-4&&gapOk(tp,3)&&injectedGapOk(tp,5)){
+                injected.push(insertAfterPara(tp-1,'dw-instory-ad'));break;
+              }
+            }
           }
         }
         /* End: ek hi ad. Agar end ke qareeb (aakhri 4 paragraphs mein)
