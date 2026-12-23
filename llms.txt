@@ -42,3 +42,6 @@
 
 ## Sitemap
 - [XML Sitemap](https://dailywhisper.site/sitemap.xml): All indexable pages and stories
+
+## Celebrities Affair
+- [Celebrities Affair](https://dailywhisper.site/celebrities-affair.html): Celebrity relationship and affair stories and analysis
