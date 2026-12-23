@@ -75,3 +75,10 @@ footer{background:linear-gradient(180deg,var(--navy),#0d1628)!important;border-t
 .story-text{font-family:Georgia,serif;color:#2b2126}.content-card h1,.story-content-card h1{color:var(--burgundy)!important;font-family:'Playfair Display',Georgia,serif!important}
 @media(max-width:1024px){.dw-sidebar-ad{position:static}}
 @media(max-width:768px){header{padding:22px 10px 16px!important}.brand{letter-spacing:.08em!important}.stories-list>.main-story-card:first-child img{height:280px}.dw-top-ad{min-height:96px;margin-top:12px!important}.dw-top-ad .header-ad{min-height:70px}.dw-top-ad iframe,.dw-top-ad img{max-height:70px!important}nav a{letter-spacing:.04em!important}}
+
+/* Top banner sits under masthead/nav, above cover content */
+body{display:flex;flex-direction:column}body>header{order:1}body>nav{order:2}body>.header-ad{order:3}body>main,body>.container{order:4}body>footer{order:5}body>script{display:none}
+body>.header-ad{width:calc(100% - 24px);max-width:760px;margin:18px auto 4px!important;padding:10px 8px 8px;background:#fffdf7;border:1px solid #eadfc8;min-height:118px;text-align:center;overflow:hidden;clear:both;align-self:center}
+body>.header-ad:before{content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 6px}
+body>.header-ad iframe,body>.header-ad img,body>.header-ad ins{max-width:728px!important;max-height:90px!important;width:100%!important;height:auto!important;aspect-ratio:728/90;object-fit:contain;display:block;margin:auto}
+@media(max-width:768px){body>.header-ad{min-height:96px;margin-top:12px!important}body>.header-ad iframe,body>.header-ad img{max-height:70px!important}}
