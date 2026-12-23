@@ -32,6 +32,6 @@ if(main){if(hero&&hero.parentNode===main)main.insertBefore(wrap,hero);else main.
 var searchBtn=document.querySelector('.dw-search-btn');
 var searchInput=document.getElementById('search');
 if(searchBtn&&searchInput){searchBtn.addEventListener('click',function(){searchInput.scrollIntoView({behavior:'smooth',block:'center'});searchInput.focus();});}
-var footer=document.querySelector('footer');
+var extraAd=document.querySelector('main .dw-home-bottom-ad');var quiz=document.querySelector('.dw-quiz');if(extraAd&&quiz)quiz.parentNode.insertBefore(extraAd,quiz);var footer=document.querySelector('footer');
 if(footer&&!document.querySelector('.dw-footer-strip')){var strip=document.createElement('div');strip.className='dw-footer-strip';strip.textContent='DAILY WHISPER • REAL STORIES. HIDDEN SECRETS. HONEST ADVICE.';footer.appendChild(strip);}
 })();
