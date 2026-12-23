@@ -282,4 +282,4 @@ const p=document.getElementById('pagination');p.innerHTML='';const btn=(t,n,dis=
 btn('« Previous',page-1,page===1);for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=2)btn(i,i,false,i===page);else if(Math.abs(i-page)===3)p.append(' … ')}btn('Next »',page+1,page===pages)}
 function doSearch(){query=document.getElementById('search').value.trim().toLowerCase();page=1;render()}
 document.getElementById('searchBtn').onclick=doSearch;document.getElementById('search').addEventListener('input',doSearch);render();
-</script></body></html>
+</script><script src="magazine.js" defer></script></body></html>
