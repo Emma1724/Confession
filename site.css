@@ -153,3 +153,13 @@ footer{background:#0d1f38!important}
 
 /* 2026-12-23 hero image strip fix: article hero full 16/9 on mobile, theme/ads unchanged */
 @media(max-width:768px){.story-img-wrapper{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:hidden!important}.story-img,.story-img-wrapper img,.story-hero img,.hero-img,.featured-img,.story-content-card>.story-img{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;object-fit:cover!important;display:block!important}}
+
+/* 2026-12-23 Popular Stories mobile fix: sidebar full width, item row image left title right, theme/ads unchanged */
+@media(max-width:768px){
+.main-layout{display:block!important;width:100%!important;max-width:100%!important}
+.sidebar{display:flex!important;flex-direction:column!important;position:static!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:24px 0 0!important;box-sizing:border-box!important}
+.sidebar-card{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important}
+.popular-post-item{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;text-decoration:none!important}
+.popular-post-item img,.popular-post-img{width:84px!important;height:70px!important;min-width:84px!important;max-width:84px!important;flex:0 0 84px!important;object-fit:cover!important;display:block!important;margin:0!important}
+.popular-post-title{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;text-align:left!important;line-height:1.35!important}
+}
