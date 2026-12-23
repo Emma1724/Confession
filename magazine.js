@@ -99,17 +99,23 @@ function moveHomeFrontBanner(){
   if(!header)return;
   var banner=document.querySelector(".dw-home-top-ad");
   if(!banner)return;
-  var topbar=document.querySelector("body>.dw-topbar");
-  var anchor=(topbar&&topbar.parentNode===document.body)?topbar:header;
-  if(banner.classList.contains("dw-front-upar")&&banner.parentNode===document.body&&banner.nextElementSibling===anchor)return;
+  /* Banner DOM mein pehle tha lekin body flex order usay visually
+     nav ke neeche dikha raha tha: flex container ke andar anchor se
+     pehle rakhna kaafi nahi. Banner ko body ke bilkul start par le
+     jao aur order/position/width/display inline !important set karo
+     taake koi CSS flex order override na kare. Header fixed ho tab
+     bhi body start wala banner sab se upar rahega. */
+  if(banner.classList.contains("dw-front-upar")&&banner.parentNode===document.body&&banner===document.body.firstElementChild&&banner.style.getPropertyPriority("order")==="important")return;
   banner.classList.add("dw-front-upar");
-  banner.style.order="-1";
-  banner.style.width="100%";
-  banner.style.maxWidth="100%";
-  banner.style.margin="0 auto 4px";
-  banner.style.textAlign="center";
-  banner.style.overflow="hidden";
-  anchor.parentNode.insertBefore(banner,anchor);
+  banner.style.setProperty("order","-1","important");
+  banner.style.setProperty("position","static","important");
+  banner.style.setProperty("width","100%","important");
+  banner.style.setProperty("max-width","100%","important");
+  banner.style.setProperty("display","block","important");
+  banner.style.setProperty("margin","0 auto 4px","important");
+  banner.style.setProperty("text-align","center","important");
+  banner.style.setProperty("overflow","hidden","important");
+  document.body.insertBefore(banner,document.body.firstChild);
 }
 var fixing=false;
 function guard(){
