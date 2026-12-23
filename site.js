@@ -88,3 +88,44 @@ function guard(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",guard);
 else guard();
 })();
+/* 2026-12-23 fix: home filled front banner masthead/topbar se pehle
+   (magazine.js wala hi block; home asal mein magazine.js load karta
+   hai, dono chal jayen to dw-front-upar check duplicate rokta hai).
+   Native header-ad jahan hai waisa, article logic same. */
+(function(){
+function moveHomeFrontBanner(){
+  var page=(location.pathname.split("/").pop()||"").toLowerCase();
+  if(page!==""&&page!=="index.html")return;
+  var header=document.querySelector("body>header,header");
+  if(!header)return;
+  var banner=document.querySelector(".dw-home-top-ad");
+  if(!banner)return;
+  var topbar=document.querySelector("body>.dw-topbar");
+  var anchor=(topbar&&topbar.parentNode===document.body)?topbar:header;
+  if(banner.classList.contains("dw-front-upar")&&banner.parentNode===document.body&&banner.nextElementSibling===anchor)return;
+  banner.classList.add("dw-front-upar");
+  banner.style.order="-1";
+  banner.style.width="100%";
+  banner.style.maxWidth="100%";
+  banner.style.margin="0 auto 4px";
+  banner.style.textAlign="center";
+  banner.style.overflow="hidden";
+  anchor.parentNode.insertBefore(banner,anchor);
+}
+var fixing=false;
+function guard(){
+  moveHomeFrontBanner();
+  [500,1500,4000,8000].forEach(function(t){setTimeout(moveHomeFrontBanner,t);});
+  if(window.MutationObserver&&document.body){
+    var ob=new MutationObserver(function(){
+      if(fixing)return;fixing=true;
+      try{moveHomeFrontBanner();}catch(e){}
+      fixing=false;
+    });
+    ob.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){ob.disconnect();},15000);
+  }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",guard);
+else guard();
+})();
