@@ -145,3 +145,115 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
   else run();
 })();
+
+/* Deep fix 2026-12-23: top native title/hero ke BAAD + hard clamp + middle/end lazmi.
+   Live verify fail tha: top native nav ke baad title se pehle bara 4-tile, height
+   limit nahi, middle slot nahi, social render nahi. Ye block purane fix ke baad
+   chalta hai aur teeno ko DOM mein assert-able banata hai. */
+(function(){
+  function clamp(el){
+    if(!el||!el.style)return;
+    el.style.setProperty('max-height','300px','important');
+    el.style.setProperty('overflow','hidden','important');
+    var kids=el.querySelectorAll('div,iframe,img,ins,video');
+    for(var i=0;i<kids.length;i++){
+      kids[i].style.setProperty('max-height','260px','important');
+      kids[i].style.setProperty('overflow','hidden','important');
+      if(/IFRAME|IMG|VIDEO/.test(kids[i].tagName))kids[i].style.setProperty('height','auto','important');
+    }
+  }
+  function findTop(){
+    var t=document.querySelector('.dw-top-native');
+    if(t)return t;
+    var divs=document.querySelectorAll('body>div');
+    for(var i=0;i<divs.length;i++){
+      var d=divs[i];
+      if(d.classList.contains('container')||d.classList.contains('header-ad')||d.classList.contains('dw-top-ad')||d.classList.contains('dw-topbar'))continue;
+      if(d.querySelector(':scope>div[id^="container-"]')){d.classList.add('dw-top-native');return d;}
+    }
+    return null;
+  }
+  function moveTop(){
+    var top=findTop(); if(!top)return;
+    var hero=document.querySelector('.story-img-wrapper,.story-img,.hero,article img');
+    var h1=document.querySelector('h1.story-title,h1');
+    var anchor=hero||h1;
+    if(anchor&&anchor.parentNode){
+      var ref=anchor;
+      /* hero wrapper ke baad; agar anchor img hai to uske wrapper ke baad */
+      if(ref.tagName==='IMG'&&ref.parentNode&&ref.parentNode!==document.body)ref=ref.parentNode;
+      if(top.compareDocumentPosition(ref)&Node.DOCUMENT_POSITION_FOLLOWING||top.parentNode!==ref.parentNode){
+        ref.parentNode.insertBefore(top,ref.nextSibling);
+      }
+    }
+    clamp(top);
+    if(window.MutationObserver&&!top.dataset.dwClamped){
+      top.dataset.dwClamped='1';
+      new MutationObserver(function(){clamp(top);}).observe(top,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+    }
+  }
+  function ensureSlots(){
+    var content=document.querySelector('.story-text,article,.story-content,.article-content,.post-content');
+    if(!content)return;
+    var paras=Array.prototype.filter.call(content.querySelectorAll('p'),function(p){
+      return p.textContent.trim().length>40&&!p.closest('aside,.sidebar,footer,nav,.related,.related-stories,.faq-section');
+    });
+    if(paras.length<6)return;
+    var KEY='6952388a1eb0b98abb81566055d95b51';
+    function make(cls){
+      var d=document.createElement('div');d.className=cls;d.setAttribute('aria-label','Advertisement');
+      var s=document.createElement('script');s.async=true;
+      window.atOptions={'key':KEY,'format':'iframe','height':90,'width':728,'params':{}};
+      s.src='https://advancementpubertydied.com/'+KEY+'/invoke.js';
+      d.appendChild(s);return d;
+    }
+    function adPositions(){
+      var ads=Array.prototype.filter.call(content.querySelectorAll('.ad-container,.ad-box,.dw-early-ad,.dw-middle-ad,.dw-end-ad,div[id^="container-"]'),function(a){return !a.closest('aside,.sidebar');});
+      return ads.map(function(a){return paras.filter(function(p){return p.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING;}).length;});
+    }
+    function insertAt(pos,cls){
+      var idx=Math.max(0,Math.min(paras.length-1,pos-1));
+      paras[idx].parentNode.insertBefore(make(cls),paras[idx].nextSibling);
+    }
+    /* Early: chhote purane article (6-7 paras) par purana logic >=8 ki wajah
+       se slot miss karta tha — yahan lazmi ensure karo, gap ke saath. */
+    if(!content.querySelector('.dw-early-ad')){
+      var epos=adPositions();
+      if(epos.every(function(ap){return Math.abs(4-ap)>=2;}))insertAt(4,'dw-early-ad dw-instory-ad');
+    }
+    /* Middle: lambe article (16+ paras) mein lazmi, existing ad se 3+ para gap
+       wali qareebi jagah chun kar — chipka duplicate nahi. */
+    if(paras.length>=16&&!content.querySelector('.dw-middle-ad')){
+      var mid=Math.round(paras.length/2),pos=adPositions(),placed=false;
+      var tries=[mid,mid-3,mid+3,mid-5,mid+5,mid-7,mid+7];
+      for(var t=0;t<tries.length&&!placed;t++){
+        var tp=tries[t];
+        if(tp>=6&&tp<=paras.length-4&&pos.every(function(ap){return Math.abs(tp-ap)>=3;})){insertAt(tp,'dw-middle-ad dw-instory-ad');placed=true;}
+      }
+      if(!placed)insertAt(mid,'dw-middle-ad dw-instory-ad');
+    }
+    /* End: ek slot aakhri paragraph ke baad, agar dw-end-ad pehle se nahi. */
+    if(!content.querySelector('.dw-end-ad')){
+      var generic=content.querySelectorAll('.dw-instory-ad:not(.dw-early-ad):not(.dw-middle-ad)');
+      if(generic.length){generic[generic.length-1].classList.add('dw-end-ad');}
+      else insertAt(paras.length,'dw-end-ad dw-instory-ad');
+    }
+  }
+  function ensureSocial(){
+    var src='https://advancementpubertydied.com/5e/39/46/5e394626c5452722e980a94f8be6f88d.js';
+    var existing=document.querySelectorAll('script[src="'+src+'"]');
+    if(existing.length===1){existing[0].dataset.dwSocial='present';return;}
+    if(existing.length>1){for(var i=1;i<existing.length;i++)existing[i].remove();return;}
+    var s=document.createElement('script');s.src=src;s.async=true;s.dataset.dwSocial='injected';
+    s.onload=function(){s.dataset.dwSocial='loaded';};
+    s.onerror=function(){s.dataset.dwSocial='error';};
+    document.body.appendChild(s);
+  }
+  function run(){try{moveTop();}catch(e){} try{ensureSlots();}catch(e){} try{ensureSocial();}catch(e){}
+    /* Native script der se fill/move kare to dobara clamp+position check */
+    setTimeout(function(){try{moveTop();}catch(e){}},1500);
+    setTimeout(function(){try{moveTop();}catch(e){}},4000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
+  else run();
+})();

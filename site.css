@@ -228,3 +228,16 @@ body>div:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):not(.container):has(>di
   body>div.dw-top-native>div[id^="container-"],body>div:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):not(.container)>div[id^="container-"]{
     max-height:260px!important}
 }
+
+/* === Deep fix 2026-12-23: top native title/hero ke BAAD, hard clamp har level par.
+   Native script inline height de ya iframe/img bara kare, !important clamp jeetega.
+   Middle/end injected slots bhi yahi standard. === */
+.dw-top-native{max-height:300px!important;height:auto!important;overflow:hidden!important;width:min(760px,100%)!important;max-width:760px!important;margin:18px auto!important;padding:10px 8px 8px!important;background:#fbf5e9!important;border:1px solid #d9bd7a!important;box-sizing:border-box!important;text-align:center!important;clear:both!important}
+.dw-top-native:before{content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 6px}
+.dw-top-native>div,.dw-top-native div[id^="container-"]{max-height:260px!important;height:auto!important;overflow:hidden!important;max-width:100%!important;margin:0 auto!important}
+.dw-top-native iframe,.dw-top-native img,.dw-top-native ins,.dw-top-native video{max-height:260px!important;height:auto!important;max-width:100%!important;overflow:hidden!important}
+.dw-top-native *{max-height:260px!important}
+.dw-middle-ad,.dw-end-ad{margin:28px auto!important;max-width:728px;width:100%;min-height:90px;overflow:hidden!important;clear:both;text-align:center;box-sizing:border-box}
+.dw-middle-ad:before,.dw-end-ad:before{content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 8px}
+.dw-middle-ad iframe,.dw-end-ad iframe{max-width:100%!important;max-height:90px!important;display:block;margin:auto}
+@media(max-width:768px){.dw-top-native{max-height:280px!important}.dw-top-native>div,.dw-top-native div[id^="container-"],.dw-top-native iframe,.dw-top-native img,.dw-top-native *{max-height:240px!important}.dw-middle-ad,.dw-end-ad{margin:24px auto!important;min-height:70px}.dw-middle-ad iframe,.dw-end-ad iframe{width:100%!important;height:auto!important;max-height:70px!important;aspect-ratio:728/90}}
