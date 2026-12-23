@@ -39,3 +39,39 @@ footer{background:var(--wine)!important;color:#fff!important;text-align:center;p
 .dw-drop:hover .dw-drop-menu,.dw-drop:focus-within .dw-drop-menu{display:block}
 .dw-drop-menu a{display:block!important;margin:2px 0!important;border-radius:10px!important;white-space:nowrap}
 @media(max-width:768px){.dw-drop-menu{position:static;transform:none;box-shadow:none;border:0;padding:2px}.dw-drop:hover .dw-drop-menu{display:block}}
+
+/* ===== Royal magazine redesign (approved) ===== */
+:root{--ivory:#fbf6ec;--burgundy:#5e1224;--burgundy2:#7a1e35;--navy:#14213d;--navy2:#1d2f52;--champagne:#c6a15b;--champagne2:#e6c98a;--ink2:#241a1e}
+body{background:var(--ivory)!important;color:var(--ink2)!important;font-family:Inter,system-ui,sans-serif!important}
+header{background:linear-gradient(180deg,#fffdf7,var(--ivory))!important;color:var(--burgundy)!important;padding:30px 16px 20px!important;border-top:6px solid var(--navy)!important;border-bottom:1px solid var(--champagne)!important;box-shadow:inset 0 -4px 0 #fff,inset 0 -5px 0 var(--champagne)}
+header .crown{display:block;color:var(--champagne);font-size:1.5rem;line-height:1;margin-bottom:6px}
+header h1,.brand{font-family:'Playfair Display',Georgia,serif!important;color:var(--burgundy)!important;text-transform:uppercase!important;letter-spacing:.14em!important;font-weight:800!important;font-size:clamp(2rem,6vw,4.2rem)!important}.brand span{color:var(--navy)!important}
+.tagline{color:#7a6238!important;letter-spacing:.22em!important;font-size:.72rem!important;margin-top:12px!important}
+nav{background:var(--navy)!important;border-bottom:3px double var(--champagne)!important;box-shadow:0 8px 24px rgba(20,33,61,.22)!important;padding:8px 10px!important}
+nav a{color:#f3e6c8!important;border-radius:2px!important;letter-spacing:.1em!important}nav a:hover,nav a.active{background:var(--burgundy2)!important;color:#fff!important}
+.dw-drop-menu{background:#fffdf7!important;border:1px solid var(--champagne)!important;border-radius:4px!important}.dw-drop-menu a{color:var(--burgundy)!important}
+.container{max-width:1240px!important;padding-top:26px!important}
+.hero{padding:18px 10px 4px}.hero h1,.hero h2{color:var(--burgundy)!important;letter-spacing:.01em}.hero p{color:#6d5b52}
+.section-title{color:var(--navy)!important;text-transform:uppercase;letter-spacing:.12em;font-size:1.05rem!important;border-bottom:3px double var(--champagne)!important;padding-bottom:10px}
+.searchbar input{border:1px solid var(--champagne)!important;border-radius:3px!important;background:#fffdf7}.searchbar button,.read-more-btn{background:var(--burgundy)!important;border-radius:3px!important;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.main-story-card{background:#fffdf7!important;border:1px solid #e3d3b8!important;border-radius:4px!important;box-shadow:0 14px 34px rgba(94,18,36,.10)!important}.main-story-card img{height:230px}.story-category{color:var(--burgundy2)!important}.story-title a{color:var(--navy)}.story-title a:hover{color:var(--burgundy2)}
+/* Cover story: first/latest card */
+.stories-list>.main-story-card:first-child{grid-column:1/-1;position:relative;border-top:4px solid var(--champagne)!important}.stories-list>.main-story-card:first-child img{height:440px}.stories-list>.main-story-card:first-child .story-info{background:linear-gradient(180deg,rgba(20,33,61,.96),rgba(94,18,36,.97));color:#fff;padding:26px 30px}.stories-list>.main-story-card:first-child .story-title{font-size:clamp(1.7rem,3.4vw,2.6rem)}.stories-list>.main-story-card:first-child .story-title a{color:#fff}.stories-list>.main-story-card:first-child .story-excerpt{color:#f0e2c4}.stories-list>.main-story-card:first-child .story-category{color:var(--champagne2)!important}.stories-list>.main-story-card:first-child .story-category:before{content:'COVER STORY \00b7 '}
+.sidebar-card,.story-content-card,.content-card,.form-card{background:#fffdf7!important;border:1px solid #e3d3b8!important;border-top:4px solid var(--navy)!important;border-radius:4px!important;box-shadow:0 14px 34px rgba(20,33,61,.10)!important}
+.sidebar .section-title{color:var(--burgundy)!important}.popular-post-item{border-bottom:1px solid #eadfc8}.popular-post-item img{border-radius:3px;border:1px solid var(--champagne)}
+.sidebar-card a{color:var(--navy)}
+/* Quiz & Zodiac navy-gold */
+a[href*='quiz'],a[href*='zodiac']{ }
+.quiz-card,.zodiac-card,.quiz-box,.zodiac-box{background:linear-gradient(160deg,var(--navy),var(--burgundy))!important;color:#f3e6c8!important;border:1px solid var(--champagne)!important;border-radius:4px!important}
+/* Ads: labelled, reserved, horizontal */
+.dw-ad-label{display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 6px}
+.dw-top-ad{width:100%;max-width:760px;margin:18px auto 4px!important;padding:10px 8px 8px;text-align:center;overflow:hidden;clear:both;background:#fffdf7;border:1px solid #eadfc8;min-height:118px}
+.dw-top-ad .header-ad{margin:0 auto!important;min-height:90px;max-width:728px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.dw-top-ad iframe,.dw-top-ad img,.dw-top-ad ins{max-width:728px!important;max-height:90px!important;width:100%!important;height:auto!important;aspect-ratio:728/90;object-fit:contain;display:block;margin:auto}
+.dw-sidebar-ad{position:sticky;top:84px;background:#fffdf7;border:1px solid #eadfc8;padding:10px 6px;min-height:280px}
+.dw-home-bottom-ad{background:#fffdf7;border:1px solid #eadfc8;padding:10px 8px;min-height:118px}
+.pagination-btn{border-radius:3px!important;border:1px solid var(--champagne)!important;color:var(--burgundy)!important;background:#fffdf7!important}.pagination-btn.active{background:var(--navy)!important;color:#fff!important}
+footer{background:linear-gradient(180deg,var(--navy),#0d1628)!important;border-top:3px double var(--champagne);color:#e9dcc0!important}footer a{color:var(--champagne2)!important}
+.story-text{font-family:Georgia,serif;color:#2b2126}.content-card h1,.story-content-card h1{color:var(--burgundy)!important;font-family:'Playfair Display',Georgia,serif!important}
+@media(max-width:1024px){.dw-sidebar-ad{position:static}}
+@media(max-width:768px){header{padding:22px 10px 16px!important}.brand{letter-spacing:.08em!important}.stories-list>.main-story-card:first-child img{height:280px}.dw-top-ad{min-height:96px;margin-top:12px!important}.dw-top-ad .header-ad{min-height:70px}.dw-top-ad iframe,.dw-top-ad img{max-height:70px!important}nav a{letter-spacing:.04em!important}}
