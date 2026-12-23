@@ -187,3 +187,19 @@ body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar):has(>div[
   body>div:first-of-type:not(.header-ad):not(.dw-top-ad):not(.dw-topbar)>div[id^="container-"]{
     max-height:260px!important}
 }
+
+/* === Injected in-story / between-cards slots (2026-12-23) === */
+.dw-instory-ad,.dw-card-ad{margin:28px auto!important;max-width:728px;width:100%;min-height:90px;overflow:hidden;clear:both;text-align:center;box-sizing:border-box}
+.dw-instory-ad:before,.dw-card-ad:before{content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 8px}
+.dw-instory-ad iframe,.dw-card-ad iframe{max-width:100%!important;display:block;margin:auto}
+.dw-card-ad{grid-column:1/-1}
+@media(max-width:768px){
+  .dw-instory-ad,.dw-card-ad{margin:24px auto!important;min-height:70px}
+  .dw-instory-ad iframe,.dw-card-ad iframe{width:100%!important;max-width:100%!important;height:auto!important;max-height:70px!important;aspect-ratio:728/90}
+}
+
+/* Early in-story slot (2026-12-23): same standard as dw-instory-ad */
+.dw-early-ad{margin:28px auto!important;max-width:728px;width:100%;min-height:90px;overflow:hidden;clear:both;text-align:center;box-sizing:border-box}
+.dw-early-ad:before{content:'Advertisement';display:block;text-align:center;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#9a8560;margin:0 0 8px}
+.dw-early-ad iframe{max-width:100%!important;display:block;margin:auto}
+@media(max-width:768px){.dw-early-ad{margin:24px auto!important;min-height:70px}.dw-early-ad iframe{width:100%!important;max-width:100%!important;height:auto!important;max-height:70px!important;aspect-ratio:728/90}}
