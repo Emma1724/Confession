@@ -32,6 +32,56 @@ if(main){if(hero&&hero.parentNode===main)main.insertBefore(wrap,hero);else main.
 var searchBtn=document.querySelector('.dw-search-btn');
 var searchInput=document.getElementById('search');
 if(searchBtn&&searchInput){searchBtn.addEventListener('click',function(){searchInput.scrollIntoView({behavior:'smooth',block:'center'});searchInput.focus();});}
-var extraAd=document.querySelector('main .dw-home-bottom-ad');var quiz=document.querySelector('.dw-quiz');if(extraAd&&quiz)quiz.parentNode.insertBefore(extraAd,quiz);var footer=document.querySelector('footer');
+var footer=document.querySelector('footer');
 if(footer&&!document.querySelector('.dw-footer-strip')){var strip=document.createElement('div');strip.className='dw-footer-strip';strip.textContent='DAILY WHISPER • REAL STORIES. HIDDEN SECRETS. HONEST ADVICE.';footer.appendChild(strip);}
+})();
+/* 2026-12-23 Muhammad: home pe bhi aise kar do — home ka pehla ad slot
+   masthead se pehle, article jaisa. magazine.js sirf home par load
+   hota hai, is liye home wala move yahan hai (site.js mein bhi hai;
+   dono chal jayen to dw-ad-upar check duplicate rokta hai).
+   Front banner (nav ke neeche), baqi home ads aur theme same. */
+(function(){
+function moveHomeTopAd(){
+  var page=(location.pathname.split("/").pop()||"").toLowerCase();
+  if(page!==""&&page!=="index.html")return;
+  var header=document.querySelector("body>header,header");
+  if(!header)return;
+  var cand=document.querySelector("body>.header-ad");
+  if(!cand){
+    var tops=document.querySelectorAll("body>div");
+    for(var i=0;i<tops.length;i++){
+      if(tops[i].classList.contains("container"))continue;
+      if(tops[i].querySelector(':scope>div[id^="container-"]')){cand=tops[i];break;}
+    }
+  }
+  if(!cand)return;
+  var topbar=document.querySelector("body>.dw-topbar");
+  var anchor=(topbar&&topbar.parentNode===document.body)?topbar:header;
+  if(cand.classList.contains("dw-ad-upar")&&cand.nextElementSibling===anchor)return;
+  cand.classList.add("dw-ad-upar");
+  /* site.css body flex order header-ad ko order:3 (nav ke baad) deta
+     hai, is liye DOM move ke saath order:-1 lazmi hai warna ad
+     visually phir nav ke neeche dikhega */
+  cand.style.order="-1";
+  cand.style.margin="0 auto 4px";
+  cand.style.maxWidth="100%";
+  cand.style.overflow="hidden";
+  anchor.parentNode.insertBefore(cand,anchor);
+}
+var fixing=false;
+function guard(){
+  moveHomeTopAd();
+  [500,1500,4000,8000].forEach(function(t){setTimeout(moveHomeTopAd,t);});
+  if(window.MutationObserver&&document.body){
+    var ob=new MutationObserver(function(){
+      if(fixing)return;fixing=true;
+      try{moveHomeTopAd();}catch(e){}
+      fixing=false;
+    });
+    ob.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){ob.disconnect();},15000);
+  }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",guard);
+else guard();
 })();

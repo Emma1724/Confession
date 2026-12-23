@@ -9,10 +9,41 @@ const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><s
    aa raha tha. Agar ad pehle se category/title se upar hai to move/
    duplicate nahi. Middle/end/sidebar ads, theme, home bilkul same. */
 (function(){
-var HUBS=["","index.html","family-confessions.html","marriage-and-affairs.html","relationship-confessions.html","aita-and-dilemmas.html","neighbors-and-workplace.html","secret-and-personal.html","relationship-advice.html","quiz-and-zodiac.html","celebrities-affair.html","about.html","contact.html","privacy-policy.html","terms.html"];
+var HUBS=["family-confessions.html","marriage-and-affairs.html","relationship-confessions.html","aita-and-dilemmas.html","neighbors-and-workplace.html","secret-and-personal.html","relationship-advice.html","quiz-and-zodiac.html","celebrities-affair.html","about.html","contact.html","privacy-policy.html","terms.html"];
 function isAd(el){return el&&(el.classList.contains("dw-ad-upar")||el.classList.contains("ad-container")||el.classList.contains("ad-box")||(el.querySelector&&el.querySelector('div[id^="container-"],iframe')));}
+function moveHomeTopAd(){
+  /* 2026-12-23 Muhammad: home pe bhi aise kar do — pehla ad slot
+     masthead se pehle, article jaisa. Sirf home, hubs nahi.
+     Home par site.js load nahi hota (magazine.js chalta hai), is liye
+     yehi logic magazine.js mein bhi append hai; dono chal jayen to
+     dw-ad-upar check duplicate rokta hai. */
+  var header=document.querySelector("body>header,header");
+  if(!header)return;
+  var cand=document.querySelector("body>.header-ad");
+  if(!cand){
+    var tops=document.querySelectorAll("body>div");
+    for(var i=0;i<tops.length;i++){
+      if(tops[i].classList.contains("container"))continue;
+      if(tops[i].querySelector(':scope>div[id^="container-"]')){cand=tops[i];break;}
+    }
+  }
+  if(!cand)return;
+  var topbar=document.querySelector("body>.dw-topbar");
+  var anchor=(topbar&&topbar.parentNode===document.body)?topbar:header;
+  if(cand.classList.contains("dw-ad-upar")&&cand.nextElementSibling===anchor)return;
+  cand.classList.add("dw-ad-upar");
+  /* site.css body flex order header-ad ko order:3 (nav ke baad) deta
+     hai, is liye DOM move ke saath order:-1 lazmi hai warna ad
+     visually phir nav ke neeche dikhega */
+  cand.style.order="-1";
+  cand.style.margin="0 auto 4px";
+  cand.style.maxWidth="100%";
+  cand.style.overflow="hidden";
+  anchor.parentNode.insertBefore(cand,anchor);
+}
 function moveTopAd(){
   var page=(location.pathname.split("/").pop()||"").toLowerCase();
+  if(page===""||page==="index.html"){moveHomeTopAd();return;}
   if(HUBS.indexOf(page)>-1)return;
   var card=document.querySelector(".story-content-card");
   if(!card||!card.querySelector(".story-text"))return;
