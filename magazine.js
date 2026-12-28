@@ -15,7 +15,7 @@ var brand=document.querySelector('header .brand');
 if(brand&&!document.querySelector('.dw-diamond-rule')){var rule=document.createElement('div');rule.className='dw-diamond-rule';rule.innerHTML='<span>◆</span>';brand.parentNode.insertBefore(rule,brand.nextSibling);}
 var tag=document.querySelector('header .tagline');if(tag)tag.innerHTML='❦&nbsp; Real Stories. Hidden Secrets. Honest Advice. &nbsp;❦';
 var nav=document.querySelector('nav');
-if(nav){nav.className='dw-nav';nav.innerHTML='<a href="family-confessions.html">Reddit Stories</a><a href="relationship-advice.html">Relationship Advice</a><a href="quiz-and-zodiac.html">Quiz &amp; Zodiac</a><a href="celebrities-affair.html">Celebrities Affair</a><a href="family-confessions.html">Family</a><a href="marriage-and-affairs.html">Marriage &amp; Affairs</a><a href="aita-and-dilemmas.html">AITA</a>';}
+if(nav){nav.className='dw-nav';nav.innerHTML='<a href="family-confessions.html">Reddit Stories</a><a href="family-confessions.html">Family Confessions</a><a href="marriage-and-affairs.html">Marriage &amp; Affairs</a><a href="relationship-advice.html">Relationship Advice</a><span class="dw-more-label">More Topics:</span><a href="celebrity-news.html">Celebrity News</a><a href="royal-family.html">Royal Family</a><a href="quiz-and-zodiac.html">Quiz &amp; Zodiac</a><a href="celebrities-affair.html">Celebrities Affair</a>';}
 var main=document.querySelector('main.container')||document.querySelector('main');
 var hero=document.querySelector('.hero');
 var wrap=document.createElement('div');wrap.className='dw-magazine';

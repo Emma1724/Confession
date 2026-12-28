@@ -135,3 +135,6 @@ function guard(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",guard);
 else guard();
 })();
+
+/* Daily Whisper branding guard (Dec 28 SEO): purani Confession Hub branding visible footer/title mein Daily Whisper */
+(function(){function fix(){try{document.querySelectorAll('footer p,footer').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('Confession Hub')>-1)el.textContent=el.textContent.replace(/Confession Hub/g,'Daily Whisper');});if(document.title.indexOf(' - Confessions')>-1)document.title=document.title.replace(' - Confessions',' | Daily Whisper');}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();})();
