@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded",()=>{const h=document.querySelector("header h1,header .brand");if(h){const b=document.createElement("div");b.className="brand";b.innerHTML='Daily <span>Whisper</span>';h.replaceWith(b);if(!document.querySelector("header .tagline"))b.insertAdjacentHTML("afterend",'<div class="tagline">Real Life Stories & Secrets</div>')}
 const cats=[["Family","family-confessions.html"],["Marriage & Affairs","marriage-and-affairs.html"],["Relationship","relationship-confessions.html"],["AITA & Dilemmas","aita-and-dilemmas.html"],["Neighbors & Workplace","neighbors-and-workplace.html"],["Secret & Personal","secret-and-personal.html"]];
-const nav=document.querySelector("nav");if(nav&&!nav.dataset.dw){nav.dataset.dw="1";nav.innerHTML=`<a href="index.html">Home</a><a href="family-confessions.html">Reddit Stories</a><a href="family-confessions.html">Family Confessions</a><a href="marriage-and-affairs.html">Marriage &amp; Affairs</a><a href="relationship-advice.html">Relationship Advice</a><span class="dw-drop"><a class="dw-more-label" style="color:#64101f!important;font-weight:700" href="celebrity-news.html">More Topics &#9662;</a><span class="dw-drop-menu"><a href="celebrity-news.html">Celebrity News</a><a href="royal-family.html">Royal Family</a><a href="quiz-and-zodiac.html">Quiz &amp; Zodiac</a><a href="celebrities-affair.html">Celebrities Affair</a><a href="aita-and-dilemmas.html">AITA &amp; Dilemmas</a><a href="neighbors-and-workplace.html">Neighbors &amp; Workplace</a><a href="secret-and-personal.html">Secret &amp; Personal</a><a href="relationship-confessions.html">Relationship Confessions</a></span></span><a href="about.html">About</a><a href="contact.html">Contact Us</a>`}
+const nav=document.querySelector("nav");if(nav&&!nav.dataset.dw){nav.dataset.dw="1";nav.innerHTML=`<a href="index.html">Home</a><a href="family-confessions.html">Reddit Stories</a><a href="family-confessions.html">Family Confessions</a><a href="marriage-and-affairs.html">Marriage &amp; Affairs</a><a href="relationship-advice.html">Relationship Advice</a><span class="dw-drop"><a class="dw-more-label" style="color:#64101f!important;font-weight:700" href="celebrity-news.html">More Topics &#9662;</a><span class="dw-drop-menu"><a href="celebrity-news.html">Celebrity News</a><a href="royal-family.html">Royal Family</a><a href="quiz-and-zodiac.html">Quiz &amp; Zodiac</a><a href="fashion.html">Fashion</a><a href="celebrities-affair.html">Celebrities Affair</a><a href="aita-and-dilemmas.html">AITA &amp; Dilemmas</a><a href="neighbors-and-workplace.html">Neighbors &amp; Workplace</a><a href="secret-and-personal.html">Secret &amp; Personal</a><a href="relationship-confessions.html">Relationship Confessions</a></span></span><a href="about.html">About</a><a href="contact.html">Contact Us</a>`}
 const f=document.querySelector("footer");if(f&&!f.dataset.dw){f.innerHTML='<p><strong>Daily Whisper</strong> — Real life stories & secrets.</p><p><a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p><p>© Daily Whisper. All rights reserved.</p>'}});
 /* 2026-12-23 Muhammad: har article ke ads upar, pehle jaisay.
    Pehla ad slot category/title se pehle le jata hai: pehle woh slot jo
@@ -138,3 +138,19 @@ else guard();
 
 /* Daily Whisper branding guard (Dec 28 SEO): purani Confession Hub branding visible footer/title mein Daily Whisper */
 (function(){function fix(){try{document.querySelectorAll('footer p,footer').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('Confession Hub')>-1)el.textContent=el.textContent.replace(/Confession Hub/g,'Daily Whisper');});if(document.title.indexOf(' - Confessions')>-1)document.title=document.title.replace(' - Confessions',' | Daily Whisper');}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();})();
+
+/* Dec 28 SEO rest: bulk branding (283 pages) + BreadcrumbList schema, ads/design untouched */
+(function(){function run(){try{
+ document.title=document.title.replace(/Confession Hub/g,'Daily Whisper').replace(/\s*[-|]\s*Confessions\s*$/,' | Daily Whisper');
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+ while(n=walker.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('Confession Hub')>-1)n.nodeValue=n.nodeValue.replace(/Confession Hub/g,'Daily Whisper');}
+ if(!document.querySelector('script[data-dw-breadcrumb]')){
+  var path=location.pathname.replace(/^\//,'');var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():document.title.replace(/\s*\|\s*Daily Whisper\s*$/,'');
+  var items=[{"@type":"ListItem","position":1,"name":"Home","item":"https://dailywhisper.site/"}];
+  if(path&&path!=='index.html'){items.push({"@type":"ListItem","position":2,"name":name,"item":"https://dailywhisper.site/"+path});}
+  var s=document.createElement('script');s.type='application/ld+json';s.setAttribute('data-dw-breadcrumb','1');
+  s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items});
+  document.head.appendChild(s);}
+}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
