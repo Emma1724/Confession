@@ -276,3 +276,4 @@ body .container .main-layout .story-content-card .story-img-wrapper>img.story-im
 /* Dec 31: article hero 16/9 and desktop sidebar */
 .article-container>img{width:100%!important;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;display:block;border-radius:10px}
 @media(min-width:993px){.main-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;gap:28px;align-items:start}}
+.article-container>img{height:auto!important;max-height:none!important}
