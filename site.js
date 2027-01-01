@@ -144,7 +144,7 @@ else guard();
  document.title=document.title.replace(/Confession Hub/g,'Daily Whisper').replace(/\s*[-|]\s*Confessions\s*$/,' | Daily Whisper');
  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
  while(n=walker.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('Confession Hub')>-1)n.nodeValue=n.nodeValue.replace(/Confession Hub/g,'Daily Whisper');}
- if(!document.querySelector('script[data-dw-breadcrumb]')){
+ if(!document.querySelector('script[data-dw-breadcrumb]')&&![].some.call(document.querySelectorAll('script[type="application/ld+json"]'),function(x){return x.textContent.indexOf('BreadcrumbList')>-1})){
   var path=location.pathname.replace(/^\//,'');var h1=document.querySelector('h1');
   var name=h1?h1.textContent.trim():document.title.replace(/\s*\|\s*Daily Whisper\s*$/,'');
   var items=[{"@type":"ListItem","position":1,"name":"Home","item":"https://dailywhisper.site/"}];
